@@ -4,8 +4,11 @@ sqlalchemy==2.0.23
 pydantic-settings==2.1.0
 pydantic[email]==2.5.0
 alembic==1.12.1
-ics==0.7
+icalendar==4.0.9
 python-multipart==0.0.6
 pytest==7.4.3
 pytest-asyncio==0.21.1
 httpx==0.25.1
+psycopg2-binary==2.9.6
+# Pin TatSu to a 4.x release compatible with the 'ics' package grammar
+TatSu==4.4.0

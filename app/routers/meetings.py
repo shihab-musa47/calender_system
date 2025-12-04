@@ -5,7 +5,7 @@ from app.database import get_db
 from app.models import Meeting, User
 from app.schemas import MeetingCreate, MeetingUpdate, MeetingResponse
 from app.services.conflict_checker import check_user_conflicts
-from app.services.ics_generator import generate_meeting_ics
+#from app.services.ics_generator import generate_meeting_ics
 from app.services.notifications import send_meeting_notification
 from typing import List
 from uuid import UUID
@@ -35,19 +35,19 @@ def get_meeting(meeting_id: UUID, db: Session = Depends(get_db)):
     return meeting
 
 
-@router.get("/{meeting_id}/export")
-def export_meeting_ics(meeting_id: UUID, db: Session = Depends(get_db)):
-    """Export a meeting as ICS calendar file."""
-    meeting = db.query(Meeting).filter(Meeting.id == meeting_id).first()
-    if not meeting:
-        raise HTTPException(status_code=404, detail="Meeting not found")
+# @router.get("/{meeting_id}/export")
+# def export_meeting_ics(meeting_id: UUID, db: Session = Depends(get_db)):
+#     """Export a meeting as ICS calendar file."""
+#     meeting = db.query(Meeting).filter(Meeting.id == meeting_id).first()
+#     if not meeting:
+#         raise HTTPException(status_code=404, detail="Meeting not found")
     
-    ics_content = generate_meeting_ics(meeting)
-    return Response(
-        content=ics_content,
-        media_type="text/calendar",
-        headers={"Content-Disposition": f"attachment; filename=meeting_{meeting_id}.ics"},
-    )
+#     ics_content = generate_meeting_ics(meeting)
+#     return Response(
+#         content=ics_content,
+#         media_type="text/calendar",
+#         headers={"Content-Disposition": f"attachment; filename=meeting_{meeting_id}.ics"},
+#     )
 
 
 @router.post("/", response_model=MeetingResponse)
